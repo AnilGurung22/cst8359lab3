@@ -1,0 +1,35 @@
+﻿@model List<Lab3_WorkshopRsvp.Models.Rsvp>
+@{
+    ViewData["Title"] = "Registrations";
+}
+
+<h1>All Registrations</h1>
+
+@if (Model.Count == 0)
+{
+    <p>No registrations yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Workshop</th>
+                <th>Needs Accommodation</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rsvp in Model)
+            {
+                <tr>
+                    <td>@rsvp.FullName</td>
+                    <td>@rsvp.WorkshopTitle</td>
+                    <td>@(rsvp.NeedsAccommodation ? "Yes" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="RsvpForm" class="btn btn-primary">Add Another RSVP</a>

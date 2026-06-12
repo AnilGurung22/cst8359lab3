@@ -1,0 +1,28 @@
+﻿@model Lab3_WorkshopRsvp.Models.Rsvp
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<div class="alert alert-success">
+    @ViewData["Message"]
+</div>
+
+<h2>Your RSVP Details</h2>
+<ul class="list-group col-md-5">
+    <li class="list-group-item"><strong>Name:</strong> @Model.FullName</li>
+    <li class="list-group-item"><strong>Workshop:</strong> @Model.WorkshopTitle</li>
+    <li class="list-group-item">
+        <strong>Accommodation:</strong>
+        @if (Model.NeedsAccommodation)
+        {
+            <span>Yes</span>
+        }
+        else
+        {
+            <span>No</span>
+        }
+    </li>
+</ul>
+
+<a asp-action="Registrations" class="btn btn-primary mt-3">View All Registrations</a>
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to Workshops</a>
